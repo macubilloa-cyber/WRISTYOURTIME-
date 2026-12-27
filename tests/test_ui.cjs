@@ -10,7 +10,7 @@ async function harness(ageHours){
  const el=id=>{if(!elements.has(id))elements.set(id,{id,style:{},value:'',textContent:'',innerHTML:'',classList:{add(){},remove(){},toggle(){}},addEventListener(){},appendChild(){},querySelectorAll(){return[];}});return elements.get(id)};
  const orders=Array.from({length:30},(_,i)=>({id:1000000000+i,brand:'Casio',name:'Fixture '+i,ref:'TEST-'+i,price:50000+i*1000,currency:'CRC',imgs:[],active:true,movement:'Cuarzo',dial:'Negro',material:'Acero',previous_price:i===0?65000:0}));
  orders[0].name='<img src=x onerror=alert(1)>';
- const ctx=vm.createContext({URL,console,Date,document:{getElementById:el,createElement:el,querySelectorAll(){return []}},fetch:async url=>({ok:true,json:async()=>url.includes('inventario')?local:{updated_at:new Date(Date.now()-ageHours*3600000).toISOString(),watches:orders}})});
+ const ctx=vm.createContext({URL,console,Date,document:{addEventListener(){},getElementById:el,createElement:el,querySelectorAll(){return []}},fetch:async url=>({ok:true,json:async()=>url.includes('inventario')?local:{updated_at:new Date(Date.now()-ageHours*3600000).toISOString(),watches:orders}})});
  // Run the application unchanged except the automatic async invocation; await explicitly.
  vm.runInContext(source.replace(/loadInventory\(\);\s*$/,''),ctx);
  await vm.runInContext('loadInventory()',ctx);

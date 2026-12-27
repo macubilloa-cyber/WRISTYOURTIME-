@@ -39,14 +39,12 @@ jobs:
           node tests/test_ui.cjs
       - name: Prepare public site only
         run: |
-          mkdir -p pages
-          cp index.html inventario.json catalogo-pedido.json pages/
-          cp wristyourtime/public/CNAME pages/CNAME
-          touch pages/.nojekyll
+          node --test tests/admin.test.mjs
+          node scripts/site.mjs --pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: pages
+          path: public-site
 
   deploy:
     needs: build
