@@ -43,7 +43,7 @@ body{font-family:var(--js);color:var(--ink);background:var(--surface);min-height
 .wrt-card-placeholder{width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--surface);gap:8px;}
 .wrt-watch-icon{font-size:36px;color:var(--muted);opacity:0.3;}
 .wrt-card-placeholder-label{font-size:8px;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;}
-.wrt-card-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+.wrt-card-img{width:100%;aspect-ratio:3/4;object-fit:contain;display:block;}
 .wrt-card-overlay{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity 0.2s;}
 .wrt-card:hover .wrt-card-overlay{opacity:1;}
 .wrt-fav-btn,.wrt-compare-btn{width:30px;height:30px;border:0.5px solid rgba(255,255,255,0.6);background:rgba(0,0,0,0.5);color:#fff;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
@@ -71,7 +71,7 @@ body{font-family:var(--js);color:var(--ink);background:var(--surface);min-height
 .wrt-carousel{position:relative;overflow:hidden;background:var(--surface);touch-action:pan-y;}
 .wrt-carousel-track{display:flex;transition:transform 0.35s cubic-bezier(.4,0,.2,1);}
 .wrt-carousel-slide{min-width:100%;aspect-ratio:4/3;overflow:hidden;}
-.wrt-carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;}
+.wrt-carousel-slide img{width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;}
 .wrt-carousel-prev,.wrt-carousel-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.35);border:none;color:#fff;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;font-size:14px;transition:background 0.2s;}
 .wrt-carousel-prev{left:8px;}
 .wrt-carousel-next{right:8px;}
@@ -124,31 +124,120 @@ body{font-family:var(--js);color:var(--ink);background:var(--surface);min-height
 .wrt-footer-sub{font-size:9px;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-top:4px;}
 .wrt-toast{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);font-family:var(--js);font-size:10px;letter-spacing:0.15em;text-transform:uppercase;padding:9px 22px;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:9999;white-space:nowrap;}
 .wrt-toast.show{opacity:1;}
+
+/* Catálogo por encargo y escritorio */
+.container{max-width:1280px;padding:0 24px;}
+.wrt-header{padding:38px 16px 30px;}
+.wrt-logo{font-size:clamp(25px,4vw,42px);}
+.wrt-controls{padding:22px 20px 13px;}
+.wrt-search{font-size:13px;padding:15px;}
+.wrt-filters{gap:8px;padding-bottom:12px;}
+.wrt-filter-btn{font-size:10px;padding:10px 13px;letter-spacing:.07em;}
+.wrt-filter-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:10px;}
+.wrt-filter-tools select{font:inherit;font-size:12px;background:var(--card);color:var(--ink);border:1px solid var(--border-strong);padding:10px;flex:1;min-width:135px;}
+.wrt-source-note{font-size:11px;line-height:1.5;color:var(--muted);padding:12px 16px;background:var(--card);border-bottom:1px solid var(--border);}
+.wrt-source-note a{color:inherit;}
+.wrt-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:transparent;}
+.wrt-card{border:1px solid var(--border);display:flex;flex-direction:column;}
+.wrt-card-img,.wrt-card-placeholder{aspect-ratio:1/1;object-fit:contain;background:#f4f3f0;}
+.wrt-card-overlay{opacity:1;}
+.wrt-card-info{padding:14px 14px 8px;flex:1;}
+.wrt-card-brand{font-size:10px;}
+.wrt-card-name{font-size:22px;}
+.wrt-card-price{font-size:23px;}
+.wrt-card-ref{font-size:11px;line-height:1.4;}
+.wrt-stock{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:8px 0 4px;}
+.wrt-stock.order{color:var(--gold);}
+.wrt-old-price{font-size:12px;color:var(--muted);text-decoration:line-through;}
+.wrt-cta{padding:10px 14px 15px;}
+.wrt-btn-wa,.wrt-btn-detail{font-size:10px;min-height:42px;}
+.wrt-pagination{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 0;}
+.wrt-pagination button{font:inherit;font-size:12px;padding:10px 15px;background:var(--card);color:var(--ink);border:1px solid var(--border-strong);cursor:pointer;}
+.wrt-pagination button:disabled{opacity:.35;cursor:default;}
+@media(max-width:950px){.wrt-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:650px){.container{padding:0 10px;}.wrt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}.wrt-card-info{padding:10px 9px 5px;}.wrt-card-name{font-size:17px;}.wrt-card-price{font-size:18px;}.wrt-cta{padding:8px;}.wrt-btn-wa,.wrt-btn-detail{font-size:9px;}.wrt-header{padding:23px 8px;}.wrt-controls{padding:12px;}.wrt-filter-btn{padding:8px;}}
+/* Colección */
+:root{--card:#fff;--ink:#12233a;--surface:#faf9f6;--border:#deded9;--gold:#916930;--muted:#576274;--border-strong:#c7c8c9}
+[hidden],.wrt-source-note:empty,.wrt-stock:empty{display:none!important}
+a{color:inherit;text-underline-offset:4px}
+.container{max-width:1400px;padding:0 5%;margin:auto}
+.wrt-header{display:flex;align-items:center;justify-content:space-between;background:none;border:none;padding:25px 0}
+.wrt-logo{font-size:clamp(21px,2vw,32px);font-weight:600;letter-spacing:.13em}
+.contact{display:flex;align-items:center;gap:7px;text-decoration:none;font:14px system-ui}
+.contact i{font-size:22px}
+#feature{display:grid;grid-template-columns:1.1fr 1fr;position:relative;isolation:isolate;background:#09182d;color:#fff;overflow:hidden}
+#feature img{position:absolute;right:0;top:0;width:55%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-2}
+#feature:after{position:absolute;inset:0;content:'';z-index:-1;background:linear-gradient(90deg,#09182d 0%,#09182d 45%,transparent 72%)}
+.feature-copy{padding:clamp(35px,4vw,62px) 0 clamp(35px,4vw,62px) 11%}
+.kicker{color:#e0c38e;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.feature-copy h2,h1{font:400 clamp(42px,4.7vw,72px)/1.05 var(--cg);letter-spacing:-.035em}
+.feature-copy h2{margin:14px 0 10px}.feature-copy p{font:14px/1.5 system-ui;color:#e2e6eb}
+.feature-copy button{display:inline-flex;align-items:center;gap:22px;margin-top:27px;text-transform:uppercase;letter-spacing:.12em;font:600 11px var(--js);background:#f9f6ef;color:var(--ink);border:0;padding:13px 19px;cursor:pointer}.feature-copy i{font-size:16px}
+.controls,.heading,.tools,#filterBtns,.search{display:flex;align-items:center;gap:12px}
+.controls{justify-content:space-between;margin:40px 0 18px;flex-wrap:wrap}
+h1{font-size:clamp(34px,3vw,46px)}
+.wrt-count{font:13px system-ui;text-transform:none;letter-spacing:0}
+.search,.tools select{border:1px solid var(--border);background:white;color:var(--ink);height:42px;padding:0 13px;font:14px system-ui;min-width:0}
+.search{width:265px;gap:8px}.search i{font-size:18px}.search input{border:0;color:inherit;background:none;width:100%;font:inherit;min-width:0}
+#filterBtns{flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.wrt-filter-btn{border:1px solid var(--border);padding:10px 17px;font:13px system-ui;letter-spacing:0;border-radius:30px;text-transform:capitalize;color:var(--ink)}
+.wrt-filter-btn:last-child{margin-left:auto}
+.wrt-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.wrt-card{cursor:default;border:0;background:none}
+.photo{border:0;display:block;width:100%;cursor:pointer;overflow:hidden;background:#f1f0ed}
+.wrt-card-img{mix-blend-mode:multiply;transition:transform .45s;background:white}
+.photo:hover img{transform:scale(1.045)}
+.wrt-card-overlay{top:10px;right:10px;gap:6px}
+.wrt-fav-btn,.wrt-compare-btn{background:#fffffff2;border:0;border-radius:50%;color:var(--ink);font-size:18px;width:35px;height:35px}
+.wrt-card-info{padding:19px 0 10px}
+.wrt-card-brand{font-size:11px;font-weight:600}
+.wrt-card-name{margin:4px 0;font:500 28px/1.1 var(--cg);overflow-wrap:anywhere}
+.wrt-card-ref{font:12px system-ui;overflow-wrap:anywhere}
+.wrt-card-price{margin-top:10px;font:500 17px system-ui}
+.wrt-cta{padding:4px 0 16px;gap:7px}.wrt-btn-wa,.wrt-btn-detail,.wrt-compare-wa{font:500 13px system-ui;letter-spacing:0;text-transform:none;min-height:43px}
+.wrt-btn-wa i{font-size:16px;vertical-align:middle}.wrt-compare-bar{gap:16px}.wrt-compare-go,.wrt-modal-wa{font-size:12px;min-height:42px}
+.wrt-footer{margin-top:32px;background:none}.wrt-footer-sub{font-size:11px}
+.wrt-modal-spec-val,.wrt-compare-spec-val{font-size:17px}.wrt-compare-spec-lbl,.wrt-modal-spec-label,.wrt-modal-ref{font-size:11px}
+.wrt-modal-name,.wrt-compare-col-name{font-size:28px}.wrt-carousel-slide,.wrt-zoom-wrap{background:white}
+.wrt-carousel-prev,.wrt-carousel-next,.wrt-dot{background:#11233c99}.wrt-dot.active{background:#bea464}
+.wrt-compare-cols{max-width:880px;margin:auto}.wrt-compare-col{min-width:0;overflow-wrap:anywhere}
+@media(max-width:990px){.wrt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{flex-wrap:wrap}}
+@media(max-width:740px){
+.container{padding:0 4%}.wrt-header{padding:20px 0}.wrt-logo{font-size:19px;letter-spacing:.08em}.contact{font-size:12px;gap:4px}
+#feature{grid-template-columns:1fr}.feature-copy{padding:30px 6%;width:62%}.feature-copy h2{font-size:36px}.feature-copy p{font-size:12px}.kicker{font-size:9px;letter-spacing:.12em}
+#feature img{width:67%;object-position:51% center}#feature:after{background:linear-gradient(90deg,#09182d 33%,transparent 75%)}
+.feature-copy button{margin-top:20px;padding:12px;gap:12px}.controls{margin:28px 0 15px}.tools{gap:6px;width:100%}.search{flex:1;width:auto;min-width:125px;font-size:16px;padding:0 8px}.tools select{padding:0 5px;font-size:13px;max-width:145px}
+#filterBtns{gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}.wrt-filter-btn{white-space:nowrap;font-size:13px;padding:9px 13px}
+.wrt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wrt-card-name{font-size:23px}.wrt-card-price{font-size:16px}.wrt-card-ref{font-size:11px}
+.wrt-cta{grid-template-columns:1fr;gap:4px}.wrt-btn-wa,.wrt-btn-detail{font-size:13px}.wrt-card-overlay{top:5px;right:5px}
+.wrt-fav-btn,.wrt-compare-btn{width:32px;height:32px;font-size:16px}.wrt-card-info{padding-top:14px}
+}
 </style>
 </head>
 <body>
 <div class="container">
   <header class="wrt-header">
     <div class="wrt-logo">WRIST <span>YOUR</span> TIME</div>
-    <div class="wrt-tagline">Timepieces · Costa Rica</div>
+    <a class="contact" href="https://wa.me/50687565911" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i> WhatsApp</a>
   </header>
   <div id="catalogView">
-    <div class="wrt-controls">
-      <input type="text" class="wrt-search" id="searchInput" placeholder="Buscar reloj, marca, referencia...">
-      <div class="wrt-filters" id="filterBtns">
-        <button class="wrt-filter-btn active" data-filter="all">Todos</button>
-        <button class="wrt-filter-btn" data-filter="Invicta">Invicta</button>
-        <button class="wrt-filter-btn" data-filter="Tissot">Tissot</button>
-        <button class="wrt-filter-btn" data-filter="Citizen">Citizen</button>
-        <button class="wrt-filter-btn" data-filter="Seiko">Seiko</button>
-        <button class="wrt-filter-btn" data-filter="favorite">❤ Favoritos</button>
+    <section id="feature" hidden></section>
+    <section class="controls">
+      <div class="heading"><h1>La colección</h1><span class="wrt-count" id="countLabel">Cargando…</span></div>
+      <div class="tools">
+        <label class="search"><i class="ti ti-search"></i><input type="search" id="searchInput" aria-label="Buscar" placeholder="Marca, modelo o referencia"></label>
+        <select id="availabilityFilter" aria-label="Disponibilidad" hidden><option value="all">Todas las piezas</option><option value="local">Catálogo local</option><option value="order">Por encargo</option></select>
+        <select id="sortFilter" aria-label="Ordenar"><option value="default">Destacados</option><option value="low">Menor precio</option><option value="high">Mayor precio</option><option value="offers" id="offersOption" hidden>Ofertas recientes</option></select>
       </div>
-    </div>
-    <div class="wrt-actions-row">
-      <span class="wrt-count" id="countLabel">Cargando...</span>
-    </div>
+    </section>
+    <div id="filterBtns"></div>
+    <div class="wrt-source-note" id="sourceNote" role="status"></div>
     <div class="wrt-grid" id="watchGrid"></div>
-    <div id="emptyState" class="wrt-empty" style="display:none">Sin resultados</div>
+    <div id="emptyState" class="wrt-empty" style="display:none">Sin resultados. <a href="https://wa.me/50687565911">Consultar por WhatsApp</a></div>
+    <nav class="wrt-pagination" id="pagination" aria-label="Páginas del catálogo" style="display:none">
+      <button id="prevPage">Anterior</button><span class="wrt-count" id="pageLabel"></span><button id="nextPage">Siguiente</button>
+    </nav>
   </div>
   <div id="compareView">
     <div class="wrt-compare-header">
@@ -159,11 +248,11 @@ body{font-family:var(--js);color:var(--ink);background:var(--surface);min-height
   </div>
   <footer class="wrt-footer">
     <div class="wrt-footer-logo">WRIST <span>YOUR</span> TIME</div>
-    <div class="wrt-footer-sub">Costa Rica · @wristyourtime</div>
+    <div class="wrt-footer-sub">Costa Rica · <a href="https://www.instagram.com/wristyourtime/">@wristyourtime</a></div>
   </footer>
 </div>
 
-<div class="wrt-modal-backdrop" id="detailModal">
+<div class="wrt-modal-backdrop" role="dialog" aria-modal="true" aria-label="Detalles del reloj" id="detailModal">
   <div class="wrt-modal" id="modalContent"></div>
 </div>
 <div class="wrt-compare-bar" id="compareBar">
@@ -178,59 +267,116 @@ const WHATSAPP = '50687565911';
 
 let watches = [];
 
+const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const imageURL = value => {try {const u=new URL(value); return u.protocol==='https:' ? esc(u.href) : '';}catch{return '';}};
+const normRef = w => (w.brand+'|'+w.ref).toLowerCase().replace(/[^a-z0-9|]/g,'');
+const textVal = value => String(value ?? 'Por confirmar');
+function normalize(w, fulfillment) {
+  if (!w || w.active === false || !Number.isSafeInteger(w.id) || !Number.isFinite(w.price) || w.price <= 0) return null;
+  if(w.dial==='Zafiro')w={...w,dial:'Por confirmar'};
+  return {...w, brand:textVal(w.brand), name:textVal(w.name), ref:textVal(w.ref), dial:textVal(w.dial),
+    material:textVal(w.material), movement:textVal(w.movement), imgs:(Array.isArray(w.imgs)?w.imgs:[]).map(imageURL).filter(Boolean),
+    currency:w.currency==='USD'?'USD':'CRC', previous_price:Number.isFinite(w.previous_price)?w.previous_price:0, fulfillment};
+}
+async function fetchData(path) {
+  const response=await fetch(path,{cache:'no-store'});
+  if(!response.ok) throw Error('No se pudo cargar');
+  return response.json();
+}
 async function loadInventory() {
-  try {
-    const res = await fetch('./inventario.json?t=' + Date.now());
-    const data = await res.json();
-    watches = (data.watches || []).filter(w => w.active !== false);
-  } catch (e) {
-    watches = [];
+  const note=document.getElementById('sourceNote');
+  const [local,order]=await Promise.allSettled([fetchData('./inventario.json'),fetchData('./catalogo-pedido.json')]);
+  const rows=(local.status==='fulfilled' && Array.isArray(local.value.watches)?local.value.watches:[]).map(w=>normalize(w,'local')).filter(Boolean);
+  const stamp=order.status==='fulfilled'?Date.parse(order.value.updated_at):NaN;
+  const age=Date.now()-stamp;
+  const fresh=Number.isFinite(stamp)&&age>=-3600000&&age<=48*3600000&&Array.isArray(order.value.watches);
+  const seen=new Set(rows.map(normRef));
+  const ids=new Set(rows.map(w=>w.id));
+  const orders=fresh?order.value.watches.map(w=>normalize(w,'order')).filter(w=>{
+    if(!w || seen.has(normRef(w)) || ids.has(w.id))return false;
+    seen.add(normRef(w));ids.add(w.id);return true;
+  }):[];
+  watches=[...rows,...orders];
+  const updated=fresh?new Date(stamp).toLocaleString('es-CR',{timeZone:'America/Costa_Rica'}):'';
+  note.textContent=local.status!=='fulfilled'?'No se pudo cargar el catálogo local. Consultá disponibilidad por WhatsApp.':orders.length
+    ? 'Catálogo por encargo consultado el '+updated+'. Precio y disponibilidad se confirman al cotizar.'
+    : '';
+  document.getElementById('availabilityFilter').hidden=!orders.length;
+  document.getElementById('offersOption').hidden=!orders.some(w=>w.previous_price>w.price);
+  const feature=document.getElementById('feature');
+  const pick=rows.find(w=>w.id===5&&w.imgs.length);
+  feature.hidden=!pick;
+  if(pick){
+    feature.innerHTML=`<div class="feature-copy"><div class="kicker">Selección de la casa</div><h2>${esc(pick.brand)} <em>${esc(pick.name)}</em></h2><p>${[pick.dial,pick.movement].filter(Boolean).map(esc).join(' · ')}</p><button id="openFeature">Ver pieza <i class="ti ti-arrow-up-right"></i></button></div><img alt="${esc(pick.brand)} ${esc(pick.name)}" src="${pick.imgs[0]}">`;
+    document.getElementById('openFeature').onclick=()=>openDetail(pick.id);
   }
+  const brands=[...new Set(watches.map(w=>w.brand.toLowerCase()))].sort();
+  document.getElementById('filterBtns').innerHTML='<button class="wrt-filter-btn active" data-filter="all">Todos</button>'+brands.map(b=>`<button class="wrt-filter-btn" data-filter="${esc(b)}">${esc(b)}</button>`).join('')+'<button class="wrt-filter-btn" data-filter="favorite"><i class="ti ti-heart"></i> Favoritos</button>';
+  if(orders.length){
+    const link=document.createElement('a');link.href='https://www.exchangerate-api.com';link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Tipo de cambio: ExchangeRate-API.';note.appendChild(link);
+  }
+  if (!orders.length && availabilityFilter==='order') availabilityFilter='all';
   renderGrid();
 }
-
 let favorites = new Set();
+try{favorites=new Set(JSON.parse(localStorage.getItem('wrt-saved')||'[]'));}catch{}
 let compareSet = new Set();
 let activeFilter = 'all';
 let searchQuery = '';
+let availabilityFilter='all', sortFilter='default', currentPage=1;
+const PAGE_SIZE=24;
 
 function filtered() {
-  return watches.filter(w => {
-    const q = searchQuery.toLowerCase();
-    const matchSearch = !q || w.brand.toLowerCase().includes(q) || w.name.toLowerCase().includes(q) || w.ref.toLowerCase().includes(q) || w.dial.toLowerCase().includes(q);
-    const matchFilter = activeFilter === 'all' ? true : activeFilter === 'favorite' ? favorites.has(w.id) : w.brand === activeFilter;
-    return matchSearch && matchFilter;
+  const q=searchQuery.trim().toLowerCase();
+  const list=watches.filter(w => {
+    const matchSearch=!q||[w.brand,w.name,w.ref,w.dial].some(v=>v.toLowerCase().includes(q));
+    const matchFilter=activeFilter==='all'||(activeFilter==='favorite'?favorites.has(w.id):w.brand.toLowerCase()===activeFilter.toLowerCase());
+    return matchSearch&&matchFilter&&(availabilityFilter==='all'||w.fulfillment===availabilityFilter)&&(sortFilter!=='offers'||w.previous_price>w.price);
   });
+  if(sortFilter==='low')list.sort((a,b)=>a.price-b.price);
+  if(sortFilter==='high')list.sort((a,b)=>b.price-a.price);
+  if(sortFilter==='offers')list.sort((a,b)=>(b.previous_price-b.price)-(a.previous_price-a.price));
+  return list;
 }
 
 function fmtPrice(w) {
   const sym = w.currency === 'CRC' ? '₡' : '$';
-  return sym + w.price.toLocaleString() + ' ' + w.currency;
+  return sym + w.price.toLocaleString('es-CR') + (w.currency==='USD'?' USD':'');
 }
 
+function availabilityLabel(w) {return w.fulfillment==='order'?'Por encargo · confirmar disponibilidad':'Catálogo local · consultar disponibilidad';}
 function renderGrid() {
-  const list = filtered();
+  const all = filtered();
+  const pages=Math.max(1,Math.ceil(all.length/PAGE_SIZE));
+  currentPage=Math.min(currentPage,pages);
+  const list=all.slice((currentPage-1)*PAGE_SIZE,currentPage*PAGE_SIZE);
+  document.getElementById('pagination').style.display=pages>1?'flex':'none';
+  document.getElementById('prevPage').disabled=currentPage<=1;
+  document.getElementById('nextPage').disabled=currentPage>=pages;
+  document.getElementById('pageLabel').textContent=currentPage+' / '+pages;
   const grid = document.getElementById('watchGrid');
   const empty = document.getElementById('emptyState');
-  document.getElementById('countLabel').textContent = list.length + ' pieza' + (list.length !== 1 ? 's' : '');
+  document.getElementById('countLabel').textContent = all.length + ' pieza' + (all.length !== 1 ? 's' : '');
   if (!list.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   grid.innerHTML = list.map(w => `
     <div class="wrt-card">
-      ${w.imgs.length ? `<img class="wrt-card-img" src="${w.imgs[0]}" alt="${w.brand} ${w.name}">` : `<div class="wrt-card-placeholder"><i class="ti ti-clock wrt-watch-icon"></i><span class="wrt-card-placeholder-label">${w.brand}</span></div>`}
-      <div class="wrt-card-overlay">
+      <button class="photo" aria-label="Ver ${esc(w.brand)} ${esc(w.name)} ${esc(w.ref)}" data-detail="${w.id}">${w.imgs.length ? `<img loading="lazy" class="wrt-card-img" src="${w.imgs[0]}" alt="${esc(w.brand)} ${esc(w.name)}">` : `<div class="wrt-card-placeholder"><i class="ti ti-clock wrt-watch-icon"></i><span class="wrt-card-placeholder-label">${esc(w.brand)}</span></div>`}
+      </button><div class="wrt-card-overlay">
         <button class="wrt-fav-btn ${favorites.has(w.id)?'active':''}" data-fav="${w.id}" aria-label="Favorito"><i class="ti ti-heart"></i></button>
         <button class="wrt-compare-btn ${compareSet.has(w.id)?'active':''}" data-cmp="${w.id}" aria-label="Comparar"><i class="ti ti-columns"></i></button>
       </div>
       <div class="wrt-card-info">
-        <div class="wrt-card-brand">${w.brand}</div>
-        <div class="wrt-card-name">${w.name}</div>
-        <div class="wrt-card-ref">${w.ref}</div>
+        <div class="wrt-card-brand">${esc(w.brand)}</div>
+        <div class="wrt-card-name">${esc(w.name)}</div>
+        <div class="wrt-card-ref">${esc(w.ref)}</div>
         <div class="wrt-card-price">${fmtPrice(w)}</div>
+        ${w.previous_price>w.price?'<span class="wrt-old-price">Antes '+fmtPrice({...w,price:w.previous_price})+'</span>':''}
+        <div class="wrt-stock ${w.fulfillment==='order'?'order':''}">${w.fulfillment==='order'?'Por encargo':''}</div>
       </div>
       <div class="wrt-cta">
-        <button class="wrt-btn-wa" data-wa="${w.id}">Cotizar</button>
-        <button class="wrt-btn-detail" data-detail="${w.id}">Ver más</button>
+        <button class="wrt-btn-wa" data-wa="${w.id}"><i class="ti ti-brand-whatsapp"></i> Cotizar</button>
+        <button class="wrt-btn-detail" data-detail="${w.id}">Ver detalle</button>
       </div>
     </div>
   `).join('');
@@ -242,6 +388,7 @@ function renderGrid() {
 
 function toggleFav(id) {
   favorites.has(id) ? favorites.delete(id) : favorites.add(id);
+  try{localStorage.setItem('wrt-saved',JSON.stringify([...favorites]));}catch{}
   renderGrid(); showToast(favorites.has(id) ? 'Agregado a favoritos' : 'Eliminado de favoritos');
 }
 
@@ -262,13 +409,13 @@ function updateCompareBar() {
 function openWA(id) {
   const w = watches.find(x => x.id === id);
   if (!w) return;
-  const msg = encodeURIComponent('Hola! Me interesa cotizar el ' + w.brand + ' ' + w.name + ' (Ref. ' + w.ref + '). Precio: ' + fmtPrice(w) + '. ¿Está disponible?');
-  window.open('https://wa.me/' + WHATSAPP + '?text=' + msg, '_blank');
+  const msg = encodeURIComponent('Hola! Me interesa cotizar el ' + w.brand + ' ' + w.name + ' (Ref. ' + w.ref + '). Precio: ' + fmtPrice(w) + '. '+(w.fulfillment==='order'?'Me interesa por encargo. ¿Me confirmás precio y disponibilidad?':'¿Está disponible?'));
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + msg, '_blank','noopener,noreferrer');
 }
 
 function buildCarousel(imgs, watchId) {
   if (!imgs.length) return '<div class="wrt-modal-img-placeholder"><i class="ti ti-clock"></i></div>';
-  if (imgs.length === 1) return `<div class="wrt-zoom-wrap" id="zoomWrap"><img src="${imgs[0]}" id="zoomImg" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block;"><div class="wrt-zoom-lens" id="zoomLens"></div><div class="wrt-zoom-result" id="zoomResult"></div></div>`;
+  if (imgs.length === 1) return `<div class="wrt-zoom-wrap" id="zoomWrap"><img src="${imgs[0]}" id="zoomImg" style="width:100%;aspect-ratio:4/3;object-fit:contain;display:block;"><div class="wrt-zoom-lens" id="zoomLens"></div><div class="wrt-zoom-result" id="zoomResult"></div></div>`;
 
   const slides = imgs.map((src, i) => `<div class="wrt-carousel-slide"><img src="${src}" alt="foto ${i+1}"></div>`).join('');
   const dots = imgs.map((_, i) => `<button class="wrt-dot ${i===0?'active':''}" data-dot="${i}"></button>`).join('');
@@ -337,24 +484,25 @@ function openDetail(id) {
   const w = watches.find(x => x.id === id);
   if (!w) return;
   const modal = document.getElementById('detailModal');
+  document.getElementById('modalContent').scrollTop=0;
   document.getElementById('modalContent').innerHTML = `
     <button class="wrt-modal-close" id="closeModal" aria-label="Cerrar"><i class="ti ti-x"></i></button>
     ${buildCarousel(w.imgs, w.id)}
     <div class="wrt-modal-body">
-      <div class="wrt-modal-brand">${w.brand}</div>
-      <div class="wrt-modal-name">${w.name}</div>
-      <div class="wrt-modal-ref">Ref. ${w.ref}</div>
-      <div class="wrt-modal-price">${fmtPrice(w)}</div>
+      <div class="wrt-modal-brand">${esc(w.brand)}</div>
+      <div class="wrt-modal-name">${esc(w.name)}</div>
+      <div class="wrt-modal-ref">Ref. ${esc(w.ref)}</div>
+      <div class="wrt-modal-price">${fmtPrice(w)}</div><div class="wrt-stock">${availabilityLabel(w)}</div>
       <div class="wrt-modal-specs">
-        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Movimiento</span><span class="wrt-modal-spec-val">${w.movement}</span></div>
-        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Esfera</span><span class="wrt-modal-spec-val">${w.dial}</span></div>
-        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Material</span><span class="wrt-modal-spec-val">${w.material}</span></div>
-        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Referencia</span><span class="wrt-modal-spec-val">${w.ref}</span></div>
+        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Movimiento</span><span class="wrt-modal-spec-val">${esc(w.movement)}</span></div>
+        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Esfera</span><span class="wrt-modal-spec-val">${esc(w.dial)}</span></div>
+        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Material</span><span class="wrt-modal-spec-val">${esc(w.material)}</span></div>
+        <div class="wrt-modal-spec"><span class="wrt-modal-spec-label">Referencia</span><span class="wrt-modal-spec-val">${esc(w.ref)}</span></div>
       </div>
       <button class="wrt-modal-wa" onclick="openWA(${w.id})">Cotizar por WhatsApp</button>
     </div>
   `;
-  modal.classList.add('open');
+  modal.classList.add('open');document.getElementById('closeModal').focus();
   document.getElementById('closeModal').addEventListener('click', () => modal.classList.remove('open'));
   setTimeout(() => initCarousel(w.imgs.length), 50);
 }
@@ -372,11 +520,11 @@ document.getElementById('compareGo').addEventListener('click', () => {
   const labels = {movement:'Movimiento',dial:'Esfera',material:'Material',ref:'Referencia'};
   document.getElementById('compareCols').innerHTML = ws.map(w => `
     <div class="wrt-compare-col">
-      ${w.imgs.length ? `<img src="${w.imgs[0]}" style="width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px">` : `<div style="width:100%;aspect-ratio:1;background:var(--surface);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:40px;color:var(--muted);opacity:0.2"><i class="ti ti-clock"></i></div>`}
-      <div class="wrt-compare-col-brand">${w.brand}</div>
-      <div class="wrt-compare-col-name">${w.name}</div>
+      ${w.imgs.length ? `<img src="${w.imgs[0]}" style="width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:10px">` : `<div style="width:100%;aspect-ratio:1;background:var(--surface);display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:40px;color:var(--muted);opacity:0.2"><i class="ti ti-clock"></i></div>`}
+      <div class="wrt-compare-col-brand">${esc(w.brand)}</div>
+      <div class="wrt-compare-col-name">${esc(w.name)}</div>
       <div class="wrt-compare-col-price">${fmtPrice(w)}</div>
-      ${specs.map(s => `<div class="wrt-compare-spec-row"><div class="wrt-compare-spec-lbl">${labels[s]}</div><div class="wrt-compare-spec-val">${w[s]}</div></div>`).join('')}
+      ${specs.map(s => `<div class="wrt-compare-spec-row"><div class="wrt-compare-spec-lbl">${labels[s]}</div><div class="wrt-compare-spec-val">${esc(w[s])}</div></div>`).join('')}
       <button class="wrt-compare-wa" onclick="openWA(${w.id})">Cotizar</button>
     </div>
   `).join('');
@@ -388,11 +536,11 @@ document.getElementById('backFromCompare').addEventListener('click', () => {
 });
 
 document.getElementById('compareClearBtn').addEventListener('click', () => {
-  compareSet.clear(); updateCompareBar(); renderGrid();
+  compareSet.clear(); updateCompareBar(); document.getElementById('backFromCompare').click();renderGrid();
 });
 
 document.getElementById('searchInput').addEventListener('input', e => {
-  searchQuery = e.target.value; renderGrid();
+  searchQuery = e.target.value; currentPage=1; renderGrid();
 });
 
 document.getElementById('filterBtns').addEventListener('click', e => {
@@ -400,10 +548,16 @@ document.getElementById('filterBtns').addEventListener('click', e => {
   if (!btn) return;
   document.querySelectorAll('.wrt-filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  activeFilter = btn.dataset.filter;
+  activeFilter = btn.dataset.filter; currentPage=1;
   renderGrid();
 });
 
+document.getElementById('availabilityFilter').addEventListener('change',e=>{availabilityFilter=e.target.value;currentPage=1;renderGrid();});
+document.getElementById('sortFilter').addEventListener('change',e=>{sortFilter=e.target.value;currentPage=1;renderGrid();});
+document.getElementById('prevPage').addEventListener('click',()=>{currentPage--;renderGrid();document.getElementById('countLabel').scrollIntoView({block:'center'});});
+document.getElementById('nextPage').addEventListener('click',()=>{currentPage++;renderGrid();document.getElementById('countLabel').scrollIntoView({block:'center'});});
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('detailModal').classList.remove('open');});
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');

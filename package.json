@@ -1,0 +1,7 @@
+{
+  "name": "wristyourtime-catalogo",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@netlify/blobs": "^10.0.0" },
+  "scripts": { "build": "node scripts/site.mjs", "test": "node --test tests/admin.test.mjs && node tests/test_ui.cjs" }
+}

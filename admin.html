@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wrist Your Time — Admin</title>
+<meta name="robots" content="noindex,nofollow"><title>Wrist Your Time — Admin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
@@ -115,6 +115,40 @@ tr.inactive{opacity:0.45;}
 .adm-photo-thumb{position:relative;aspect-ratio:1;border:0.5px solid var(--border-strong);overflow:hidden;background:var(--surface);}
 .adm-photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
 .adm-photo-remove{position:absolute;top:2px;right:2px;width:18px;height:18px;background:rgba(0,0,0,0.65);color:#fff;border:none;border-radius:50%;font-size:11px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+
+:root{--gold:#866329;--surface:#f6f5f1;--ink:#14243a;--muted:#5f6870;--card:white;--border:#dfdfda;--border-strong:#bfc2c4}
+.adm-header{padding:22px 5%}.adm-wrap{max-width:1220px;padding-bottom:135px}
+.adm-login-box{max-width:420px;padding:46px 30px;background:white;border-top:3px solid var(--gold);box-shadow:0 14px 60px #14243a0c}
+.adm-login-box .adm-logo{font-weight:500;letter-spacing:.11em}
+.adm-login-box a,.adm-header a{color:var(--ink);font-size:14px;text-underline-offset:4px}
+.adm-login-box a{display:inline-block;margin-top:18px}
+.adm-input,.adm-field input,.adm-field select{font:16px system-ui;padding:10px;min-width:0}
+.adm-btn,.adm-btn-sm,.adm-logout,.adm-login-sub{font-size:11px;letter-spacing:.08em}
+.adm-btn-primary{background:var(--ink);border-color:var(--ink)}
+.adm-savebar .adm-btn-primary{color:var(--ink);background:white}
+.adm-btn-sm,.adm-logout{padding:13px}
+.adm-stat-label,.adm-field label,th{font-size:10px}.adm-stat-val{font-weight:600;font-size:27px}
+.adm-table-wrap{border:0;background:none}table{min-width:0;font-size:14px}
+td{background:white;padding:15px 10px}tr.inactive{opacity:1}tr.inactive td{background:#efefeb}
+.adm-cell-brand{font-size:21px;font-weight:600}.adm-cell-ref{font:12px system-ui;margin-top:4px}
+.preview{width:54px;height:62px;object-fit:contain;float:left;margin-right:14px;background:#fff}
+.adm-icon-btn{width:38px;height:38px;font-size:18px}.adm-toggle{width:21px;height:21px;vertical-align:middle;accent-color:#246147}
+.visibility{display:flex;gap:8px;align-items:center;cursor:pointer;font:13px system-ui}
+.adm-hint,.adm-error,.adm-toast{font:14px/1.4 system-ui;letter-spacing:0}.adm-toast{width:max-content;max-width:93%}
+.filters{display:flex;gap:10px;margin-bottom:12px}.filters>*{padding:12px;border:1px solid var(--border);font:15px system-ui;color:var(--ink);background:white;min-width:0}.filters input{flex:1}
+.adm-drawer{max-width:560px}.adm-toolbar-title{font-size:32px;font-weight:600}
+@media(max-width:850px){
+ .adm-header{padding:14px}.adm-header .adm-logo{font-size:16px;letter-spacing:.08em}
+ .adm-wrap{padding:14px 12px 150px}.adm-stats{grid-template-columns:1fr 1fr;margin-bottom:18px}.adm-stat{padding:12px}
+ .adm-stat-val{font-size:22px}.adm-toolbar-title{font-size:24px}.adm-btn-sm{padding:12px 10px}
+ thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;background:white;padding:14px;margin-bottom:12px;border:1px solid var(--border)}
+ tr.inactive{background:#eeeee9}td,tr.inactive td{display:block;background:transparent;border:none;padding:0;overflow-wrap:anywhere}
+ td:first-child{grid-column:1/-1}td[data-label]:before{content:attr(data-label);font:11px system-ui;display:block;color:var(--muted);margin-bottom:4px}
+ td:nth-child(2){display:none}td:nth-child(7){align-self:center}.adm-row-actions{justify-content:end;gap:12px}
+ .adm-savebar{flex-direction:column;gap:12px;padding-bottom:calc(15px + env(safe-area-inset-bottom))}
+ .adm-drawer-backdrop{padding:0}.adm-drawer{padding:22px 16px}.adm-field{min-width:0}.adm-login-box{padding:32px 16px}
+ .adm-login-box .adm-logo{font-size:23px}.adm-icon-btn{width:44px;height:44px}
+}
 </style>
 </head>
 <body>
@@ -123,16 +157,16 @@ tr.inactive{opacity:0.45;}
   <div class="adm-login-box">
     <div class="adm-logo">WRIST <span>YOUR</span> TIME</div>
     <div class="adm-login-sub">Panel Admin · Inventario</div>
-    <input type="password" class="adm-input" id="pwInput" placeholder="Contraseña" autocomplete="off">
+    <input type="password" class="adm-input" id="pwInput" placeholder="Contraseña del panel" aria-label="Contraseña del panel" autocomplete="current-password">
     <button class="adm-btn" id="loginBtn">Entrar</button>
-    <div class="adm-error" id="loginError"></div>
+    <div class="adm-error" id="loginError" role="alert"></div><a href="/">Volver al catálogo</a>
   </div>
 </div>
 
 <div id="dashView">
   <header class="adm-header">
     <div class="adm-logo">WRIST <span>YOUR</span> TIME<small>Panel Admin</small></div>
-    <button class="adm-logout" id="logoutBtn">Salir</button>
+    <a href="/" target="_blank" rel="noopener">Ver catálogo ↗</a><button class="adm-logout" id="logoutBtn">Salir</button>
   </header>
 
   <div class="adm-wrap">
@@ -146,7 +180,7 @@ tr.inactive{opacity:0.45;}
       </div>
     </div>
 
-    <div class="adm-table-wrap">
+    <div class="filters"><input type="search" id="query" aria-label="Buscar pieza" placeholder="Buscar marca, modelo o referencia"><select id="scope" aria-label="Visibilidad"><option value="all">Todas</option><option value="on">Visibles</option><option value="off">Ocultas</option></select></div><div class="adm-table-wrap">
       <table>
         <thead>
           <tr>
@@ -156,22 +190,22 @@ tr.inactive{opacity:0.45;}
             <th>Precio</th>
             <th>Margen</th>
             <th>Stock</th>
-            <th>Activo</th>
+            <th>Catálogo</th>
             <th></th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
     </div>
-    <div class="adm-empty" id="tableEmpty" style="display:none">Sin relojes todavía</div>
+    <div class="adm-empty" id="tableEmpty" style="display:none">No hay piezas que coincidan.</div>
   </div>
 </div>
 
 <div class="adm-savebar" id="saveBar">
-  <span class="adm-savebar-label" id="saveBarLabel">Tienes cambios sin guardar</span>
+  <span class="adm-savebar-label" id="saveBarLabel">Cambios sin publicar</span>
   <div class="adm-savebar-actions">
     <button class="adm-btn-sm" id="discardBtn">Descartar</button>
-    <button class="adm-btn-sm adm-btn-primary" id="saveBtn">Guardar cambios</button>
+    <button class="adm-btn-sm adm-btn-primary" id="saveBtn">Publicar cambios</button>
   </div>
 </div>
 
@@ -185,16 +219,16 @@ tr.inactive{opacity:0.45;}
       </div>
       <div class="adm-row2">
         <div class="adm-field"><label>Referencia</label><input type="text" id="f_ref" required></div>
-        <div class="adm-field"><label>SKU</label><input type="text" id="f_sku" required></div>
+        <div class="adm-field"><label>SKU</label><input type="text" id="f_sku"></div>
       </div>
-      <div class="adm-field"><label>Movimiento</label><input type="text" id="f_movement" required></div>
+      <div class="adm-field"><label>Movimiento</label><input type="text" id="f_movement"></div>
       <div class="adm-row2">
-        <div class="adm-field"><label>Esfera</label><input type="text" id="f_dial" required></div>
-        <div class="adm-field"><label>Material</label><input type="text" id="f_material" required></div>
+        <div class="adm-field"><label>Esfera</label><input type="text" id="f_dial"></div>
+        <div class="adm-field"><label>Material</label><input type="text" id="f_material"></div>
       </div>
       <div class="adm-row2">
-        <div class="adm-field"><label>Costo (₡)</label><input type="number" id="f_cost" min="0" step="1000" placeholder="—"></div>
-        <div class="adm-field"><label>Precio venta (₡)</label><input type="number" id="f_price" min="0" step="1000" required></div>
+        <div class="adm-field"><label>Costo (₡)</label><input type="number" id="f_cost" min="0" step="1" placeholder="—"></div>
+        <div class="adm-field"><label>Precio venta (₡)</label><input type="number" id="f_price" min="1" step="1" required></div>
       </div>
       <div class="adm-row2">
         <div class="adm-field"><label>Stock</label><input type="number" id="f_stock" min="0" step="1" value="0"></div>
@@ -208,11 +242,11 @@ tr.inactive{opacity:0.45;}
         <div class="adm-photos-grid" id="photosGrid"></div>
         <input type="file" id="f_imgs_file" accept="image/*" multiple style="display:none">
         <button type="button" class="adm-btn-sm" id="addPhotoBtn">+ Agregar fotos</button>
-        <div class="adm-hint" id="photosHint">Toca para elegir fotos desde tu iPad (cámara o Fototeca) — se suben solas.</div>
+        <div class="adm-hint" id="photosHint">La primera foto será la portada. Podés subir hasta 20 fotos.</div>
       </div>
       <div class="adm-drawer-actions">
         <button type="button" class="adm-btn-sm" id="cancelEditBtn">Cancelar</button>
-        <button type="submit" class="adm-btn-sm adm-btn-primary">Listo</button>
+        <button type="submit" class="adm-btn-sm adm-btn-primary">Aplicar cambios</button>
       </div>
     </form>
   </div>
@@ -225,7 +259,17 @@ const FN_URL = '/.netlify/functions/admin-data';
 const CLOUDINARY_CLOUD = 'dakvdsjzh';
 const CLOUDINARY_PRESET = 'wrt_admin_unsigned'; // ver instrucciones para crear este preset en Cloudinary
 
-let password = sessionStorage.getItem('wrt_admin_pw') || '';
+let password = '', revision = '', busy = false;
+sessionStorage.removeItem('wrt_admin_pw');
+const $ = id=>document.getElementById(id);
+const esc = value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function install(data){
+  if(!Array.isArray(data.watches)||!data.revision)throw Error('No se pudo abrir el inventario.');
+  revision=data.revision; watches=data.watches;
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+$('query').addEventListener('input', renderTable);
+$('scope').addEventListener('change',renderTable);
 let watches = [];
 let dirty = false;
 let editingId = null;
@@ -262,7 +306,7 @@ async function apiSave() {
   const res = await fetch(FN_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-admin-password': password },
-    body: JSON.stringify({ watches })
+    body: JSON.stringify({ watches, revision })
   });
   if (!res.ok) {
     let msg = 'Error al guardar (' + res.status + ')';
@@ -282,7 +326,7 @@ document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key 
 async function doLogin() {
   const input = document.getElementById('pwInput');
   const err = document.getElementById('loginError');
-  const pw = input.value.trim();
+  const pw = input.value;
   if (!pw) return;
   password = pw;
   err.textContent = '';
@@ -290,8 +334,8 @@ async function doLogin() {
   document.getElementById('loginBtn').textContent = 'Entrando...';
   try {
     const data = await apiGet();
-    watches = data.watches || [];
-    sessionStorage.setItem('wrt_admin_pw', password);
+    install(data);
+    input.value='';
     document.getElementById('loginView').style.display = 'none';
     document.getElementById('dashView').style.display = 'block';
     renderAll();
@@ -307,21 +351,6 @@ document.getElementById('logoutBtn').addEventListener('click', () => {
   sessionStorage.removeItem('wrt_admin_pw');
   location.reload();
 });
-
-// Auto-login if password already in this session
-(async function tryAutoLogin() {
-  if (!password) return;
-  try {
-    const data = await apiGet();
-    watches = data.watches || [];
-    document.getElementById('loginView').style.display = 'none';
-    document.getElementById('dashView').style.display = 'block';
-    renderAll();
-  } catch (e) {
-    password = '';
-    sessionStorage.removeItem('wrt_admin_pw');
-  }
-})();
 
 // ---------- RENDER ----------
 function renderAll() {
@@ -351,21 +380,23 @@ function renderStats() {
 function renderTable() {
   const body = document.getElementById('tableBody');
   const empty = document.getElementById('tableEmpty');
-  if (!watches.length) { body.innerHTML = ''; empty.style.display = 'block'; return; }
+  const scope=$('scope').value,q=$('query').value.toLowerCase().trim();
+  const matches=watches.filter(w=>(scope==='all'||(scope==='on')===(w.active!==false))&&[w.name,w.brand,w.ref,w.sku].join(' ').toLowerCase().includes(q));
+  if (!matches.length) { body.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
-  const sorted = [...watches].sort((a, b) => (a.brand + a.name).localeCompare(b.brand + b.name));
+  const sorted = matches.sort((a, b) => Number(b.active)-Number(a.active)|| (a.brand + a.name).localeCompare(b.brand + b.name));
   body.innerHTML = sorted.map(w => {
     const margin = (w.cost !== null && w.cost !== undefined) ? (w.price - w.cost) : null;
     const marginPct = margin !== null && w.cost ? Math.round((margin / w.cost) * 100) : null;
     return `
     <tr class="${w.active === false ? 'inactive' : ''}">
-      <td><div class="adm-cell-brand">${w.brand} ${w.name}</div><div class="adm-cell-ref">${w.ref}</div></td>
-      <td class="adm-cell-ref">${w.sku || '—'}</td>
-      <td>${crc(w.cost)}</td>
-      <td>${crc(w.price)}</td>
-      <td>${margin === null ? '<span class="adm-margin-unknown">falta costo</span>' : `<span class="adm-margin-pos">${crc(margin)} (${marginPct}%)</span>`}</td>
-      <td>${Number(w.stock) || 0}</td>
-      <td><input type="checkbox" class="adm-toggle" data-toggle="${w.id}" ${w.active !== false ? 'checked' : ''}></td>
+      <td>${w.imgs?.[0]?'<img class="preview" alt="" src="'+esc(w.imgs[0])+'">':''}<div class="adm-cell-brand">${esc(w.brand)} ${esc(w.name)}</div><div class="adm-cell-ref">${esc(w.ref)}</div></td>
+      <td class="adm-cell-ref">${esc(w.sku || '—')}</td>
+      <td data-label="Costo">${crc(w.cost)}</td>
+      <td data-label="Precio">${crc(w.price)}</td>
+      <td data-label="Ganancia">${margin === null ? '<span class="adm-margin-unknown">falta costo</span>' : `<span class="adm-margin-pos">${crc(margin)} (${marginPct}%)</span>`}</td>
+      <td data-label="Unidades">${Number(w.stock) || 0}</td>
+      <td><label class="visibility"><input type="checkbox" class="adm-toggle" data-toggle="${w.id}" ${w.active !== false ? 'checked' : ''}>${w.active!==false?'Visible':'Oculta'}</label></td>
       <td>
         <div class="adm-row-actions">
           <button class="adm-icon-btn" data-edit="${w.id}" aria-label="Editar"><i class="ti ti-pencil"></i></button>
@@ -380,7 +411,7 @@ function renderTable() {
     const w = watches.find(x => x.id === id);
     w.active = el.checked;
     markDirty();
-    renderStats();
+    renderAll();
   }));
   body.querySelectorAll('[data-edit]').forEach(el => el.addEventListener('click', () => openEdit(+el.dataset.edit)));
   body.querySelectorAll('[data-del]').forEach(el => el.addEventListener('click', () => deleteWatch(+el.dataset.del)));
@@ -392,45 +423,26 @@ function markDirty() {
   document.getElementById('saveBar').classList.add('show');
 }
 
-document.getElementById('discardBtn').addEventListener('click', async () => {
-  dirty = false;
-  document.getElementById('saveBar').classList.remove('show');
-  try {
-    const data = await apiGet();
-    watches = data.watches || [];
-    renderAll();
-    showToast('Cambios descartados');
-  } catch (e) {}
-});
-
-document.getElementById('saveBtn').addEventListener('click', async () => {
-  const btn = document.getElementById('saveBtn');
-  btn.disabled = true;
-  btn.textContent = 'Guardando...';
-  try {
-    await apiSave();
-    dirty = false;
-    document.getElementById('saveBar').classList.remove('show');
-    showToast('Guardado. El catálogo se actualiza en ~1 minuto.');
-  } catch (e) {
-    showToast(e.message, true);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = 'Guardar cambios';
-  }
-});
-
-document.getElementById('refreshBtn').addEventListener('click', async () => {
-  try {
-    const data = await apiGet();
-    watches = data.watches || [];
-    dirty = false;
-    document.getElementById('saveBar').classList.remove('show');
-    renderAll();
-    showToast('Inventario actualizado');
-  } catch (e) {
-    showToast('No se pudo actualizar', true);
-  }
+async function operate(action){
+  if(busy)return;
+  busy=true;$('dashView').inert=true;$('saveBar').inert=true;
+  try{await action();dirty=false;$('saveBar').classList.remove('show');renderAll();}
+  catch(e){showToast(e.message,true);}
+  finally{busy=false;$('dashView').inert=false;$('saveBar').inert=false;}
+}
+function reloadInventory(){
+  if(dirty&&!confirm('¿Descartar todos los cambios sin publicar?'))return;
+  operate(async()=>{install(await apiGet());showToast('Inventario actualizado');});
+}
+$('discardBtn').onclick=reloadInventory;
+$('refreshBtn').onclick=reloadInventory;
+$('saveBtn').onclick=()=>operate(async()=>{
+  $('saveBtn').textContent='Publicando…';
+  try{
+    const data=await apiSave();
+    revision=data.revision;
+    showToast('Cambios guardados. El catálogo se actualizará al terminar la publicación.');
+  }finally{$('saveBtn').textContent='Publicar cambios';}
 });
 
 // ---------- EDIT / ADD ----------
@@ -439,6 +451,7 @@ document.getElementById('cancelEditBtn').addEventListener('click', closeEdit);
 document.getElementById('drawerBackdrop').addEventListener('click', e => { if (e.target === e.currentTarget) closeEdit(); });
 
 function openEdit(id) {
+  $('drawerBackdrop').scrollTop=0;
   editingId = id;
   const w = id ? watches.find(x => x.id === id) : null;
   document.getElementById('drawerTitle').textContent = w ? 'Editar reloj' : 'Agregar reloj';
@@ -462,7 +475,7 @@ function renderPhotosGrid() {
   const grid = document.getElementById('photosGrid');
   grid.innerHTML = formImgs.map((url, i) => `
     <div class="adm-photo-thumb">
-      <img src="${url}" alt="foto ${i + 1}">
+      <img src="${esc(url)}" alt="foto ${i + 1}">
       <button type="button" class="adm-photo-remove" data-removeimg="${i}">&times;</button>
     </div>
   `).join('');
@@ -494,7 +507,9 @@ document.getElementById('f_imgs_file').addEventListener('change', async (e) => {
   if (!files.length) return;
   const hint = document.getElementById('photosHint');
   const btn = document.getElementById('addPhotoBtn');
+  if(files.length+formImgs.length>20){showToast('Máximo 20 fotos.',true);e.target.value='';return;}
   btn.disabled = true;
+  $('editForm').querySelector('[type="submit"]').disabled=true;
   for (let i = 0; i < files.length; i++) {
     hint.textContent = `Subiendo foto ${i + 1} de ${files.length}...`;
     try {
@@ -505,12 +520,14 @@ document.getElementById('f_imgs_file').addEventListener('change', async (e) => {
       showToast('No se pudo subir una foto. Intenta de nuevo.', true);
     }
   }
-  hint.textContent = 'Toca para elegir fotos desde tu iPad (cámara o Fototeca) — se suben solas.';
+  hint.textContent = 'La primera foto será la portada. Podés subir hasta 20 fotos.';
   btn.disabled = false;
+  $('editForm').querySelector('[type="submit"]').disabled=false;
   e.target.value = '';
 });
 
 function closeEdit() {
+  if($('addPhotoBtn').disabled)return;
   document.getElementById('drawerBackdrop').classList.remove('open');
   editingId = null;
 }
@@ -535,6 +552,9 @@ document.getElementById('editForm').addEventListener('submit', e => {
     imgs
   };
 
+  if(!payload.brand||!payload.name||!payload.ref){showToast('Completá marca, modelo y referencia.',true);return;}
+  if(watches.some(w=>w.id!==editingId&&w.brand.toLowerCase()===payload.brand.toLowerCase()&&w.ref.toLowerCase()===payload.ref.toLowerCase())){showToast('Ya existe esa referencia. Editá la pieza o actualizá sus unidades.',true);return;}
+  $('scope').value='all';$('query').value='';
   if (editingId) {
     const w = watches.find(x => x.id === editingId);
     Object.assign(w, payload);
@@ -550,7 +570,7 @@ document.getElementById('editForm').addEventListener('submit', e => {
 function deleteWatch(id) {
   const w = watches.find(x => x.id === id);
   if (!w) return;
-  if (!confirm(`¿Eliminar "${w.brand} ${w.name} ${w.ref}" del catálogo?`)) return;
+  if (!confirm(`¿Eliminar "${w.brand} ${w.name} ${w.ref}" del inventario? Para conservar la ficha, desmarcá Visible.`)) return;
   watches = watches.filter(x => x.id !== id);
   markDirty();
   renderAll();

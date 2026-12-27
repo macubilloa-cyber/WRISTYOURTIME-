@@ -1,0 +1,47 @@
+name: Sincronizar catálogo por encargo
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: wrist-catalog
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validar y sincronizar
+        env:
+          JOMASHOP_FEED_URL: ${{ secrets.JOMASHOP_FEED_URL }}
+          JOMASHOP_FEED_TOKEN: ${{ secrets.JOMASHOP_FEED_TOKEN }}
+          WRT_MARGIN_TIERS: ${{ secrets.WRT_MARGIN_TIERS }}
+          WRT_FX_BUFFER: ${{ vars.WRT_FX_BUFFER || '0.025' }}
+        run: |
+          if [ -z "$JOMASHOP_FEED_URL" ] || [ -z "$WRT_MARGIN_TIERS" ]; then
+            echo "::notice::Configuración pendiente; no se publica ningún precio de proveedor."
+            exit 0
+          fi
+          python -m unittest discover -s tests -v
+          node tests/test_ui.cjs
+          python scripts/sync_catalog.py
+      - name: Publicar copia de catálogo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- catalogo-pedido.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalogo-pedido.json
+          git commit -m "Actualizar catálogo por encargo"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
