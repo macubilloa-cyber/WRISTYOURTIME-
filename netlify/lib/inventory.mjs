@@ -1,5 +1,4 @@
-import { randomUUID, timingSafeEqual } from 'node:crypto';
-const base='https://api.github.com/repos/macubilloa-cyber/WRISTYOURTIME-/contents/';
+import { createHash, timingSafeEqual } from 'node:crypto';
 const reply=(status,data)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}});
 const fail=(status,error)=>reply(status,{error});
 function validPassword(candidate,expected){
@@ -27,51 +26,55 @@ function clean(w,ids){
   });
   return {...result,price:w.price};
 }
-export async function inventoryAPI(req,env) {
-  if (!validPassword(req.headers.get('x-admin-password'),env.password)) return fail(401,'Revisá la contraseña del panel.');
-  if (!env.token) return fail(503,'Falta configurar la conexión de GitHub en Netlify.');
-  if(!['GET','POST'].includes(req.method)) return fail(405,'Método no permitido.');
-  const headers={Authorization:'Bearer '+env.token,Accept:'application/vnd.github+json','Content-Type':'application/json','User-Agent':'WristYourTime'};
-  const read=async path=>{
-    const r=await env.request(base+path+'?ref=main',{headers,cache:'no-store'});
-    if(!r.ok) throw Error();
-    const file=await r.json();
-    return {data:JSON.parse(Buffer.from(file.content,'base64').toString('utf8')),sha:file.sha};
-  };
+
+const documentKey='catalog-v1.json';
+export function initialDocument(inventory,legacy) {
+  if(inventory.privateVersion||!Array.isArray(legacy?.costs))throw Error('Unknown initial inventory');
+  const byId=new Map(legacy.costs.map(item=>[item.id,item]));
+  const watches=inventory.watches.map(w=>({...w,cost:byId.get(w.id)?.cost??null,stock:byId.get(w.id)?.stock??0}));
+  return {watches,revision:'seed-'+createHash('sha256').update(JSON.stringify(watches)).digest('hex')};
+}
+async function load(env){
+  const entry=await env.store().getWithMetadata(documentKey,{type:'json'});
+  if(entry===null)return env.initial();
+  if(!Array.isArray(entry.data?.watches)||!entry.etag)throw Error('Invalid inventory');
+  return {watches:entry.data.watches,revision:entry.etag};
+}
+export async function publicCatalog(env){
+  try{
+    const {watches}=await load(env);
+    return reply(200,{watches:watches.filter(w=>w.active===true).map(
+      ({id,brand,name,ref,movement,dial,material,price,currency,imgs})=>
+      ({id,brand,name,ref,movement,dial,material,price,currency,imgs}))});
+  }catch{
+    console.error('catalog: read failed');
+    return fail(503,'No se pudo leer la colección.');
+  }
+}
+export async function inventoryAPI(req,env){
+  if(new URL(req.url).protocol!=='https:')return fail(403,'Abrí el panel seguro.');
+  if(!validPassword(req.headers.get('x-admin-password'),env.password))return fail(401,'Revisá la contraseña del panel.');
+  if(!['GET','POST'].includes(req.method))return fail(405,'Método no permitido.');
   const conflict=()=>fail(409,'El inventario cambió en otra sesión. Actualizá antes de volver a editar.');
-  try {
-    const current=await read('inventario.json');
-    if(req.method==='GET'){
-      const version=current.data.privateVersion;
-      const details=version ? await env.store().get(version,{type:'json'}) : (await read('costos.json')).data;
-      if(!Array.isArray(details?.costs))throw Error();
-      const map=new Map(details.costs.map(item=>[item.id,item]));
-      const watches=current.data.watches.map(w=>{
-        const item=map.get(w.id);
-        return {...w,cost:item?.cost??null,stock:item?.stock??0};
-      });
-      return reply(200,{watches,revision:current.sha});
-    }
+  try{
+    if(req.method==='GET')return reply(200,await load(env));
     if(!req.headers.get('content-type')?.startsWith('application/json'))return fail(415,'Formato inválido.');
     const body=await req.json().catch(()=>null);
     if(!body||!Array.isArray(body.watches))return fail(400,'Faltan las piezas.');
-    if(body.revision!==current.sha)return conflict();
+    if(!body.revision||typeof body.revision!=='string')return conflict();
     const ids=new Set();
     let watches;
-    try {watches=body.watches.map(w=>clean(w,ids))}
-    catch {return fail(422,'Revisá nombre, marca, referencia, precio, fotos y cantidades.');}
-    const privateVersion=randomUUID();
-    const costs=body.watches.map(({id,cost,stock})=>({id,cost,stock}));
-    const content=Buffer.from(JSON.stringify({watches,privateVersion},null,2)).toString('base64');
-    if(content.length>1250000)return fail(413,'El inventario supera el tamaño disponible.');
-    // Only a successful conditional GitHub update makes the private snapshot current.
-    await env.store().setJSON(privateVersion,{costs});
-    const saved=await env.request(base+'inventario.json',{method:'PUT',headers,
-      body:JSON.stringify({branch:'main',sha:current.sha,content,message:'Actualizar catálogo desde el panel'})});
-    if(saved.status===409||saved.status===422)return conflict();
-    if(!saved.ok)return fail(502,'GitHub no pudo guardar el catálogo. Revisá los permisos de escritura.');
-    return reply(200,{revision:(await saved.json()).content.sha});
-  } catch {
-    return fail(502,'No se pudo completar la operación. Revisá la conexión de Netlify con GitHub y el almacenamiento privado.');
+    try{watches=body.watches.map(w=>({...clean(w,ids),cost:w.cost,stock:w.stock}));}
+    catch{return fail(422,'Revisá nombre, marca, referencia, precio, fotos y cantidades.');}
+    if(Buffer.byteLength(JSON.stringify(watches))>3000000)return fail(413,'El inventario supera el tamaño disponible.');
+    const first=body.revision===env.initial().revision;
+    if(!first && body.revision!==(await load(env)).revision)return conflict();
+    const store=env.store();
+    const saved=await store.setJSON(documentKey,{watches},first?{onlyIfNew:true}:{onlyIfMatch:body.revision});
+    if(!saved.modified)return conflict();
+    return reply(200,{revision:saved.etag});
+  }catch{
+    console.error('inventory: storage operation failed',req.method);
+    return fail(503,req.method==='GET'?'No se pudo leer el inventario privado. Intentá de nuevo.':'Guardado sin confirmar. Actualizá para comprobar los cambios.');
   }
 }

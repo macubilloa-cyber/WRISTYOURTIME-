@@ -157,7 +157,7 @@ td{background:white;padding:15px 10px}tr.inactive{opacity:1}tr.inactive td{backg
   <div class="adm-login-box">
     <div class="adm-logo">WRIST <span>YOUR</span> TIME</div>
     <div class="adm-login-sub">Panel Admin · Inventario</div>
-    <input type="password" class="adm-input" id="pwInput" placeholder="Contraseña del panel" aria-label="Contraseña del panel" autocomplete="current-password">
+    <input disabled type="password" class="adm-input" id="pwInput" placeholder="Contraseña del panel" aria-label="Contraseña del panel" autocomplete="current-password">
     <button class="adm-btn" id="loginBtn">Entrar</button>
     <div class="adm-error" id="loginError" role="alert"></div><a href="/">Volver al catálogo</a>
   </div>
@@ -255,6 +255,12 @@ td{background:white;padding:15px 10px}tr.inactive{opacity:1}tr.inactive td{backg
 <div class="adm-toast" id="toast"></div>
 
 <script>
+const securePanel='https://ephemeral-sunburst-45c871.netlify.app/admin.html';
+if(location.protocol!=='https:' || !window.isSecureContext){
+  location.replace(securePanel);
+}else{
+  document.getElementById('pwInput').disabled=false;
+}
 const FN_URL = '/.netlify/functions/admin-data';
 const CLOUDINARY_CLOUD = 'dakvdsjzh';
 const CLOUDINARY_PRESET = 'wrt_admin_unsigned'; // ver instrucciones para crear este preset en Cloudinary
@@ -324,6 +330,7 @@ document.getElementById('loginBtn').addEventListener('click', doLogin);
 document.getElementById('pwInput').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
 
 async function doLogin() {
+  if(location.protocol!=='https:'||!window.isSecureContext)return;
   const input = document.getElementById('pwInput');
   const err = document.getElementById('loginError');
   const pw = input.value;
@@ -441,7 +448,7 @@ $('saveBtn').onclick=()=>operate(async()=>{
   try{
     const data=await apiSave();
     revision=data.revision;
-    showToast('Cambios guardados. El catálogo se actualizará al terminar la publicación.');
+    showToast('Cambios publicados. Recargá el catálogo para verlos.');
   }finally{$('saveBtn').textContent='Publicar cambios';}
 });
 

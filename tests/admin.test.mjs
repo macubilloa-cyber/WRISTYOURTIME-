@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {inventoryAPI} from '../netlify/lib/inventory.mjs';
+import {inventoryAPI,initialDocument,publicCatalog} from '../netlify/lib/inventory.mjs';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 test('panel y catálogo tienen JS válido',()=>{
@@ -8,22 +8,36 @@ test('panel y catálogo tienen JS válido',()=>{
 });
 function setup(){
  const inventory=JSON.parse(readFileSync('inventario.json','utf8'));
- const snapshots=new Map();
- let revision=1,data=inventory;
- const env={password:'test-only',token:'test-only',store:()=>({get:key=>snapshots.get(key),setJSON:(key,value)=>snapshots.set(key,value)}),
- request:async(path,options)=>{
-  if(options.method==='PUT'){
-   const body=JSON.parse(options.body);
-   assert.equal(body.sha,String(revision));
-   data=JSON.parse(Buffer.from(body.content,'base64'));
-   assert.ok(data.watches.every(w=>!('cost' in w)&&!('stock' in w)));
-   return Response.json({content:{sha:String(++revision)}});
+ let current=null,n=0;
+ const store={
+  getWithMetadata:async()=>structuredClone(current),
+  setJSON:async(key,data,opt)=>{
+    if(opt.onlyIfNew?current!==null:current?.etag!==opt.onlyIfMatch)return {modified:false};
+    const etag='v'+(++n);
+    current={data:structuredClone(data),etag};
+    return {modified:true,etag};
   }
-  const payload=path.includes('costos.json')?{costs:[]}:data;
-  return Response.json({sha:String(revision),content:Buffer.from(JSON.stringify(payload)).toString('base64')});
- }};
- return (obj,pw=env.password)=>inventoryAPI(new Request('https://example.org/inventory',{method:obj?'POST':'GET',headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:obj?JSON.stringify(obj):undefined}),env);
+ };
+ const env={password:'test-only',store:()=>store,initial:()=>initialDocument(inventory,{costs:[{id:5,cost:10,stock:1}]})};
+ const api=(obj,pw=env.password,protocol='https')=>inventoryAPI(new Request(protocol+'://example.org/inventory',{method:obj?'POST':'GET',headers:{'x-admin-password':pw,'Content-Type':'application/json'},body:obj?JSON.stringify(obj):undefined}),env);
+ api.catalog=async()=> (await publicCatalog(env)).json();
+ return api;
 }
+test('bloquea HTTP y separa los datos privados de la vista pública',async()=>{
+ const api=setup();
+ assert.equal((await api(null,undefined,'http')).status,403);
+ const doc=await (await api()).json();
+ const entry=doc.watches.find(w=>w.active);
+ const list=await api.catalog();
+ assert.equal(list.watches.length,doc.watches.filter(w=>w.active).length);
+ assert.ok(list.watches.every(w=>!('cost' in w)&&!('stock' in w)&&!('sku' in w)));
+ entry.active=false;
+ assert.equal((await api(doc)).status,200);
+ assert.ok(!(await api.catalog()).watches.some(w=>w.id===entry.id));
+ const stale=await (await api()).json();
+ assert.equal((await api(stale)).status,200);
+ assert.equal((await api(stale)).status,409);
+});
 test('acceso protegido y datos inválidos',async()=>{
  const api=setup();
  assert.equal((await api(null,'')).status,401);
