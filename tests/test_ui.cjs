@@ -18,7 +18,9 @@ async function harness(ageHours){
 }
 (async()=>{
  const {el,run}=await harness(0);
- assert.equal(run('watches.length'),35);
+ const localCount=run("watches.filter(w=>w.fulfillment==='local').length");
+ assert.equal(run('watches.length'),localCount+30);
+ run("availabilityFilter='order';renderGrid()");
  assert.equal((el('watchGrid').innerHTML.match(/class="wrt-card"/g)||[]).length,24);
  assert(!el('watchGrid').innerHTML.includes('<img src=x onerror=alert(1)>'));
  assert(el('watchGrid').innerHTML.includes('&lt;img src=x'));
@@ -31,8 +33,8 @@ async function harness(ageHours){
  run("sortFilter='default';searchQuery='TEST-29';renderGrid()");
  assert.equal(run('filtered().length'),1);
  run("searchQuery='';availabilityFilter='local';renderGrid()");
- assert.equal(run('filtered().length'),5);
+ assert.equal(run('filtered().length'),localCount);
  const stale=await harness(49);
- assert.equal(stale.run('watches.length'),5);
+ assert.equal(stale.run('watches.length'),localCount);
  console.log('OK: 8 validaciones del catálogo, filtros, paginación, escape de HTML y caducidad.');
 })().catch(e=>{console.error(e);process.exit(1)});

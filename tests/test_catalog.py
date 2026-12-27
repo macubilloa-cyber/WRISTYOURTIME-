@@ -18,6 +18,14 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("sku",w)
         self.assertNotIn("cost",w)
         self.assertNotIn("supplier_url",w)
+    def test_cj_money_format(self):
+        row={**ROW,"price":"129.99 USD"}
+        row.pop("currency")
+        data=build([row],D("510"),TIERS,D(".025"),[])
+        self.assertEqual(data["watches"][0]["price"],96000)
+    def test_currency_conflict(self):
+        with self.assertRaises(ValueError):
+            build([{**ROW,"price":"129.99 EUR"}],D("510"),TIERS,D(".025"),[])
     def test_empty_feed_preserves_previous(self):
         with self.assertRaises(ValueError):
             build([],D("510"),TIERS,D(".025"),[])

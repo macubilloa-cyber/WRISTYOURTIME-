@@ -5,6 +5,7 @@ on:
     - cron: '17 */6 * * *'
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: wrist-catalog
   cancel-in-progress: false
@@ -33,6 +34,8 @@ jobs:
           node tests/test_ui.cjs
           python scripts/sync_catalog.py
       - name: Publicar copia de catálogo
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if git diff --quiet -- catalogo-pedido.json; then exit 0; fi
           git config user.name "github-actions[bot]"
@@ -41,3 +44,4 @@ jobs:
           git commit -m "Actualizar catálogo por encargo"
           git pull --rebase origin main
           git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

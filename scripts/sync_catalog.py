@@ -130,15 +130,23 @@ def public_watch(row, rate, tiers, buffer):
         "in stock", "instock", "available", "yes", "true", "1"
     }:
         return None
-    currency = field("currency", "currency_code").upper()
-    if currency != "USD":
-        return None
     sku = field("sku", "product_id", "id", "advertiser_product_id")
     ref = field("mpn", "model_number", "manufacturer_part_number", "ref", "reference") or sku
     name = field("name", "title", "product_name")
     if not sku or not ref or not name:
         return None
-    raw_price = field("sale_price", "price", "retail_price").replace("USD", "").replace("$", "").replace(",", "").strip()
+    raw_price = field("sale_price", "price", "retail_price")
+    currency = field("currency", "currency_code").upper()
+    # CJ/Google formatted prices may carry the ISO currency inline.
+    # Reject conflicts and ambiguous currency rather than convert incorrectly.
+    money = re.fullmatch(r"\s*(?:(USD)\s*|\$\s*)?([0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?)\s*([A-Za-z]{3})?\s*", raw_price, re.I)
+    if not money:
+        return None
+    prefix, amount, suffix = money.groups()
+    explicit = {v.upper() for v in (currency, prefix, suffix) if v}
+    if explicit != {"USD"}:
+        return None
+    raw_price = amount.replace(",", "")
     try:
         usd = dec(raw_price)
         if not 0 < usd < 100000:

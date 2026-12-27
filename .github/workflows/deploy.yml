@@ -3,6 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - 'index.html'
+      - 'inventario.json'
+      - 'catalogo-pedido.json'
+      - 'tests/**'
+      - 'scripts/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,27 +23,30 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: wristyourtime/package-lock.json
-
-      - name: Install dependencies
-        working-directory: wristyourtime
-        run: npm ci
-
-      - name: Build
-        working-directory: wristyourtime
-        run: npm run build
-
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate catalog
+        run: |
+          python -m unittest discover -s tests -v
+          node tests/test_ui.cjs
+      - name: Prepare public site only
+        run: |
+          mkdir -p pages
+          cp index.html inventario.json catalogo-pedido.json pages/
+          cp wristyourtime/public/CNAME pages/CNAME
+          touch pages/.nojekyll
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: wristyourtime/dist
+          path: pages
 
   deploy:
     needs: build

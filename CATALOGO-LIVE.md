@@ -2,9 +2,14 @@
 
 El inventario manual existente (inventario.json) es independiente de catalogo-pedido.json.
 El nuevo catálogo no publica datos inventados ni reemplaza el panel admin.
-La raíz del repositorio es la versión configurada para Netlify; existe también
-una versión React en wristyourtime/ y un workflow de GitHub Pages. Confirmar
-qué deploy sirve wristyourtime.com antes de fusionar. No se ha cambiado el dominio.
+En Settings > Pages se confirmó que wristyourtime.com está registrado como
+dominio personalizado de GitHub Pages, con origen GitHub Actions. El workflow
+previo compilaba la versión React antigua. Este PR prepara el catálogo de la
+raíz como artefacto explícito de Pages, sin publicar los archivos de costos ni
+administración. El código React y el sitio/configuración Netlify se conservan.
+GitHub indica que HTTPS no se puede imponer con la configuración actual del
+dominio. Verificar el DNS y el preview antes de habilitar producción. No se ha
+cambiado el dominio ni sus registros.
 
 ## Activación de la fuente
 1. Solicitar a Jomashop acceso al feed oficial de sus relojes y permiso explícito
@@ -19,13 +24,14 @@ qué deploy sirve wristyourtime.com antes de fusionar. No se ha cambiado el domi
    - JOMASHOP_FEED_URL (secreto: URL HTTPS autorizada, nunca en el código).
    - JOMASHOP_FEED_TOKEN (secreto opcional si el feed requiere un token Bearer).
    - WRT_MARGIN_TIERS (secreto, lista JSON de tramos en CRC; campos
-     max_cost_crc y profit_crc; último tramo max_cost_crc null). Los valores
-     comerciales deben confirmarse con el propietario antes de activar.
+     max_cost_crc y profit_crc; último tramo max_cost_crc null). El propietario aprobó y configuró los tramos privados en GitHub Actions.
    - WRT_FX_BUFFER (variable opcional: 0.025 equivale a 2.5%, valor provisional).
 4. Revisar este PR y verificar el deploy antes de fusionar. Ejecutar manualmente
    Actions > Sincronizar catálogo por encargo > Run workflow en main.
    El workflow se programará cada seis horas. El horario no es garantía de
-   ejecución exacta: GitHub puede retrasar las ejecuciones.
+   ejecución exacta: GitHub puede retrasar las ejecuciones. Después de confirmar
+   la copia en main, el workflow llama explícitamente al deploy de Pages
+   (un push del GITHUB_TOKEN no dispara automáticamente el workflow de push).
 
 ## Formato del feed
 Campos normalizados: brand, name, sku, mpn, price, currency, availability,
